@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Fast DDS profile: UDP only (no shared memory).
+  Why: Hiwonder's camera node runs as user "ubuntu"; our programs run as root inside the
+  container. Root can't read the shared-memory segments ubuntu's processes create, so large
+  messages (camera images) never arrived. Forcing UDP fixes it (found 2026-10-06).
+  Use:  export FASTRTPS_DEFAULT_PROFILES_FILE=/home/ubuntu/shared/mentorpi_backend/scripts/fastdds_udp.xml
+  NOTE: the robot's working copy was written on the Pi; this is a standard equivalent
+  reconstructed for the repo. If they differ, keep the robot's copy.
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>udp_only</transport_id>
+      <type>UDPv4</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="udp_only_profile" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>udp_only</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>
